@@ -10,7 +10,7 @@ on:
       body:
         description: 'متن و هشتگ‌ها'
         required: false
-        default: '#360 #عروس #کمدی'
+        default: '#عروس #کمدی #۳۶۰'
       interval_seconds:
         description: 'فاصله ارسال (ثانیه)'
         required: false
@@ -40,10 +40,9 @@ jobs:
         env:
           MYDOT_USER: ${{ secrets.MYDOT_USER }}
           MYDOT_PASS: ${{ secrets.MYDOT_PASS }}
-          POST_TITLE: ${{ github.event.inputs.title || 'تست' }}
-          POST_BODY: ${{ github.event.inputs.body || '#عروس #کمدی #پانی' }}
-          INTERVAL_SECONDS: ${{ github.event.inputs.interval_seconds || '5' }}
-          MAX_POSTS: ${{ github.event.inputs.max_posts || '10' }}
-          MAX_RUN_SECONDS: '540'
+          POST_TITLE: "${{ github.event.inputs.title || 'تست' }}"
+          POST_BODY: "${{ github.event.inputs.body || '#عروس #کمدی #۳۶۰' }}"
+          INTERVAL_SECONDS: "${{ github.event.inputs.interval_seconds || '10' }}"
+          MAX_POSTS: "${{ github.event.inputs.max_posts || '100' }}"
+          MAX_RUN_SECONDS: '1800'
         run: python bot.py
-
