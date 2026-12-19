@@ -10,15 +10,15 @@ on:
       body:
         description: 'متن و هشتگ‌ها'
         required: false
-        default: '#عروس #کمدی #پانی'
+        default: '#360 #عروس #کمدی'
       interval_seconds:
         description: 'فاصله ارسال (ثانیه)'
         required: false
-        default: '5'
+        default: '10'
       max_posts:
         description: 'تعداد پست در هر اجرا (0 یعنی تا پایان زمان نوبت)'
         required: false
-        default: '10'
+        default: '100'
 
 concurrency:
   group: mydot-test-poster
